@@ -73,3 +73,41 @@ Differences to the previous release are documented in the [Changelog](CHANGELOG.
 * Send mail to [info@digg.se](mailto:info@digg.se) for other questions or to reach out to get involved
 
 The `main` branch of this repository contains the latest working draft of the specification whereas `deploy` contains the latest released version. Please consult the working draft before creating a new issue and use the `main` branch as the target for any pull-request.
+
+## References and acknowledgements
+
+### Preceding investigation
+
+INSPEC builds on a pre-study carried out by Digg on national support for information models, [Undersökning systemstöd för informationsmodeller](https://github.com/diggsweden/information-models-investigation) (in Swedish only). The pre-study covers what information models are, a current-state analysis of existing solutions, the needs of the Swedish base data domains, and the requirements derived from them.
+
+### Initiatives that inspired the profile
+
+We have drawn inspiration from the following initiatives, several of which were analysed in the pre-study:
+
+* [Tietomallit](https://tietomallit.suomi.fi) - the Finnish Interoperability Platform's tool for data vocabularies and application profiles.
+* [OSLO](https://data.vlaanderen.be) - Open Standards for Linking Organisations, the Flemish framework and toolchain for semantic specifications.
+* [Felles datakatalog](https://data.norge.no) - the Norwegian national catalogue of data, concepts and information models.
+* [EntryScape Models](https://entryscape.com) - a tool for managing terminologies, data vocabularies and application profiles.
+* [Sveriges dataportal](https://www.dataportal.se) - the Swedish data portal, which publishes specifications and terminologies.
+* [SEMIC](https://interoperable-europe.ec.europa.eu/collection/semic-support-centre) - in particular the [SEMIC style guide](https://semiceu.github.io/style-guide/1.0.0/) and the [Core Vocabularies handbook](https://semiceu.github.io/core-vocs-handbook/).
+
+### Earlier work on application profiles
+
+INSPEC stands on a long tradition of work on metadata interoperability and application profiles, in particular within the Dublin Core community:
+
+* Rachel Heery and Manjula Patel, [Application profiles: mixing and matching metadata schemas](https://ariadne.hosting.lboro.ac.uk/issue/25/app-profiles), Ariadne issue 25, 2000 - introduced application profiles as schemas combining elements from one or more namespaces.
+* [The Singapore Framework for Dublin Core Application Profiles](https://www.dublincore.org/specifications/dublin-core/singapore-framework/), DCMI, 2007 - treats an application profile as a package of documented resources.
+* [Description Set Profiles](https://www.dublincore.org/specifications/dublin-core/dc-dsp/), DCMI, 2008 - a constraint language for Dublin Core Application Profiles.
+* [DC Tabular Application Profiles (DCTAP)](https://github.com/dcmi/dctap), DCMI - a simple tabular format for application profiles.
+* Mikael Nilsson, [From Interoperability to Harmonization in Metadata Standardization: Designing an Evolvable Framework for Metadata Harmonization](https://kth.diva-portal.org/smash/record.jsf?pid=diva2:369527), doctoral thesis, KTH, 2010 - argues that harmonization depends on shared semantics rather than syntax, carried between standards by portable vocabularies.
+* Emmanuel Pietriga, Christian Bizer, David Karger and Ryan Lee, [Fresnel: A Browser-Independent Presentation Vocabulary for RDF](https://www.w3.org/2005/04/fresnel-info/), ISWC 2006 - a vocabulary for how RDF data should be presented.
+* Matthias Palmér, Fredrik Enoksson, Mikael Nilsson and Ambjörn Naeve, [Annotation profiles: Configuring forms to edit RDF](https://dcpapers.dublincore.org/article/952108640), DC-2007 - separates what data to capture (graph patterns) from how to present it (form templates); the model lives on in [RDForms](https://rdforms.org).
+
+### Standards the profile is based on
+
+* [The Profiles Vocabulary (PROF)](https://www.w3.org/TR/dx-prof/) - W3C
+* [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/) - W3C
+* [RDF Schema](https://www.w3.org/TR/rdf-schema/) - W3C
+* [SKOS](https://www.w3.org/TR/skos-reference/) - W3C
+* [Scalable Vector Graphics (SVG) 1.1](https://www.w3.org/TR/SVG11/) - W3C
+* [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) - Dublin Core Metadata Initiative
