@@ -36,6 +36,10 @@ The formal specification is published at <http://w3id.org/inspec/specification>.
 - A node shape may be a variant of several node shapes, with at least one
   variant property shape for each, and a property shape of at most one.
   Affects `AP-8` and `AP-10`.
+- A property shape of a refined node shape that holds no constraints other
+  than those of the property shape it refines, such as a blank node that only
+  renames or reorders it, is also covered by that property shape or a
+  refinement or variant of it. Affects `AP-9` and `AP-10`.
 
 ### Vocabulary (`datavoc/`)
 
@@ -68,6 +72,12 @@ The formal specification is published at <http://w3id.org/inspec/specification>.
   `sh:description` on node shapes in the application profile documentation,
   since SHACL 1.0 defines the latter for property shapes only. Either is
   allowed. Updated the example and the UML tag convention to match.
+- Added examples of refining a node shape that refines a property shape in a
+  blank node to the application profile documentation.
+- Renamed the node shapes of the order example in the application profile
+  documentation to `ex:ns-report` and `ex:ns-report2`, as they clashed with the
+  book examples, and made `ex:ns-report2` declare that it refines
+  `ex:ns-report`.
 
 ## [1.1.1] - 2026-09-22
 
