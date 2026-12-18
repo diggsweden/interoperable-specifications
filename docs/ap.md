@@ -273,6 +273,37 @@ ex:ps-publisher2 a sh:PropertyShape ;
   inspec:refines ex:ps-publisher .
 ```
 
+A refining node shape may also refine a property shape in a blank node, e.g. to give it another name in this node shape only. Here a paperback also requires an ISBN:
+
+```turtle
+ex:ns-paperback a sh:NodeShape ;
+  rdfs:label "Paperback"@en ;
+  inspec:refines ex:ns-book ;
+  sh:property [
+      sh:path dcterms:title ;
+      sh:name "Paperback title"@en ;
+      inspec:refines ex:ps-title
+    ], ex:ps-publisher, ex:ps-isbn .
+ex:ps-isbn a sh:PropertyShape ;
+  sh:path dcterms:identifier ;
+  sh:name "ISBN"@en ;
+  sh:nodeKind sh:Literal ;
+  sh:minCount 1 .
+```
+
+The blank property shape cannot be referred to, so a node shape that refines `ex:ns-paperback` cannot list it or a refinement of it. As it holds no SHACL constraints, it adds nothing to `ex:ps-title` beyond its name, and `ex:ps-title`, or a refinement of it, counts for it ([Rule AP-9](rules.md#ap9)). A paperback published by an organization keeps the ISBN of `ex:ns-paperback`, and states the paperback title again in a blank property shape of its own that refines `ex:ps-title`:
+
+```turtle
+ex:ns-paperback2 a sh:NodeShape ;
+  rdfs:label "Paperback from an organization"@en ;
+  inspec:refines ex:ns-paperback ;
+  sh:property [
+      sh:path dcterms:title ;
+      sh:name "Paperback title"@en ;
+      inspec:refines ex:ps-title
+    ], ex:ps-publisher2, ex:ps-isbn .
+```
+
 ## Node shape variant - provide variants of node shapes ([Rule AP-10](rules.md#ap10))
 
 <a id="node_variant"></a>
@@ -326,11 +357,11 @@ Note that if two property shapes have the same property, they must be separated 
 
 > It is a strong recommendation to always provide an explicit order on every property shape.
 
-If you are reusing property shapes in new settings (e.g. in specialization of node shapes) you may want to change the order. Lets consider the example where we have a profile for a book with a title and an identifier:
+If you are reusing property shapes in new settings (e.g. in specialization of node shapes) you may want to change the order. Lets consider the example where we have a profile for a report with a title and an identifier:
 
 ```turtle
-ex:ns-book a sh:NodeShape ;
-  rdfs:label "Book"@en ;
+ex:ns-report a sh:NodeShape ;
+  rdfs:label "Report"@en ;
   sh:property ex:ps-title, ex:ps-identifier .
 ex:ps-title a sh:PropertyShape ;
   sh:path dcterms:title ;
@@ -347,8 +378,9 @@ ex:ps-identifier a sh:PropertyShape ;
 To change the order so the `dcterms:identifier` is at the top you can make a minimal refinement of that property shape with another `sh:order`:
 
 ```turtle
-ex:ns-book2 a sh:NodeShape ;
-  rdfs:label "Book 2"@en ;
+ex:ns-report2 a sh:NodeShape ;
+  rdfs:label "Report 2"@en ;
+  inspec:refines ex:ns-report ;
   sh:property [
       sh:path dcterms:identifier ;
       sh:order "0.5"^^xsd:decimal ;
