@@ -144,6 +144,8 @@ Note that at a minimum we have to repeat the `sh:path` property, which must be t
 
 The refining property shape gets every characteristic of the refined property shape that it does not state itself ([Rule ENRICH-6](rules.md#enrich6)). In the example above, `ex:ps-publisher2` gets `sh:name`, `sh:nodeKind` and `sh:minCount` from `ex:ps-publisher`, while its own `sh:class foaf:Organization` takes the place of `sh:class foaf:Agent`. If the refined property shape itself refines another property shape, that refinement is resolved first. A shape cannot refine itself, directly or through other shapes.
 
+As `ex:ps-publisher2` gets its `sh:name` from `ex:ps-publisher`, it provides a label, as [Rule AP-6](rules.md#ap6) requires, without stating one ([Rule AP-7](rules.md#ap7)). The same holds for a node shape that refines other node shapes ([Rule AP-9](rules.md#ap9)).
+
 A standard SHACL validator does not know about `inspec:refines`, so to it the refining property shape carries only what it states itself. To validate data as intended, the refinements have to be resolved first, by copying the refined property shape's characteristics onto the refining one ([Rule ENRICH-5](rules.md#enrich5)). The result is called *validating SHACL*, see [Resolving refinements](#resolving_refinements).
 
 ### A refinement must not loosen constraints

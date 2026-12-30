@@ -40,6 +40,9 @@ The formal specification is published at <http://w3id.org/inspec/specification>.
   than those of the property shape it refines, such as a blank node that only
   renames or reorders it, is also covered by that property shape or a
   refinement or variant of it. Affects `AP-9` and `AP-10`.
+- A shape that refines another and states no label, definition or usage note
+  is considered to provide that of the shape it refines, so that it meets
+  `AP-6` without repeating them. Affects `AP-7` and `AP-9`.
 
 ### Vocabulary (`datavoc/`)
 
