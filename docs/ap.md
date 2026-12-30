@@ -158,13 +158,15 @@ A refining property shape *B* may tighten the constraints of the refined propert
 | `sh:maxCount`, `sh:maxLength`, `sh:maxInclusive`, `sh:maxExclusive` | ≤ *A*'s |
 | `sh:in` | a subset of *A*'s list |
 | `sh:nodeKind` | within *A*'s (e.g. `sh:IRI` ⊆ `sh:BlankNodeOrIRI`) |
-| `sh:hasValue` | equal to *A*'s |
+| `sh:hasValue` | a superset of *A*'s values |
 | `sh:datatype` / an `sh:or` of datatypes | a set of datatypes ⊆ *A*'s set |
 | `sh:class` / an `sh:or` of classes | each class equal to, or a subclass of, one of *A*'s classes |
+| `sh:languageIn` | each language equal to, or more specific than, one of *A*'s languages (e.g. `en-GB` is within `en`) |
+| `sh:uniqueLang` | not `false` where *A*'s is `true` |
 | `sh:severity` | at least as strict as *A*'s (no severity means `sh:Violation`) |
 | `sh:pattern` (with any `sh:flags`), `sh:and`, any other `sh:or`, `sh:xone`, `sh:not`, `sh:node`, `sh:sparql` | see below |
 
-For the parameters in the last row a narrower value is allowed, e.g. a stricter `sh:pattern`, but a general implementation can only be expected to verify that an equal value does not loosen the constraint; for other values it cannot conclude either way.
+For the parameters in the last row a narrower value is allowed, e.g. a stricter `sh:pattern`, but a general implementation can only be expected to verify that an equal value does not loosen the constraint; for other values it cannot conclude either way. The same holds for an `sh:severity` other than the three that SHACL defines: only for an equal value can it verify that the refinement is not looser.
 
 A single `sh:datatype` *D* counts as the set {*D*}, and an `sh:or` where every member is exactly one `sh:datatype`, as described for property shapes above, as the set of those datatypes. So `sh:datatype xsd:date` on *B* is within `sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] )` on *A*. Classes are treated the same way.
 
@@ -200,7 +202,7 @@ Whether a shape states a characteristic itself is decided per characteristic, no
 | any other `sh:or` | an `sh:or` that is not one of datatypes or classes |
 | any other parameter | that parameter |
 
-A qualifying parameter that the refining shape states without its main parameter keeps its own value, but keeps nothing out: a shape stating only `sh:flags` still gets the refined shape's `sh:pattern`, without its `sh:flags`.
+A qualifying parameter that the refining shape states without its main parameter keeps its own value, but keeps nothing out: a shape stating only `sh:flags` still gets the refined shape's `sh:pattern`, without its `sh:flags`. A qualifying parameter that the refined shape states without its main parameter is not copied, as it has no effect on its own: a shape refining one that states only `sh:flags` gets no `sh:flags` from it.
 
 Logical constraints are handled the same way: a refining shape's own `sh:not` takes the place of the refined shape's `sh:not`, and must not loosen it ([Rule AP-7](rules.md#ap7)), while the refined shape's `sh:not` is copied next to an own `sh:xone`.
 

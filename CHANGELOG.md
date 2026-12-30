@@ -83,6 +83,14 @@ The formal specification is published at <http://w3id.org/inspec/specification>.
   documentation to `ex:ns-report` and `ex:ns-report2`, as they clashed with the
   book examples, and made `ex:ns-report2` declare that it refines
   `ex:ns-report`.
+- Updated how constraints are compared for a refinement in the application
+  profile documentation: `sh:hasValue` may add values, `sh:languageIn` and
+  `sh:uniqueLang` are covered, and a severity other than those SHACL defines
+  can only be verified when equal.
+- Described in the application profile documentation that a qualifying
+  parameter the refined shape states without its main parameter, such as
+  `sh:flags` without `sh:pattern`, is not copied when refinements are
+  resolved.
 
 ## [1.1.1] - 2026-09-22
 
