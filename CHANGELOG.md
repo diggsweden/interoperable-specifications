@@ -43,6 +43,8 @@ The formal specification is published at <http://w3id.org/inspec/specification>.
 - A shape that refines another and states no label, definition or usage note
   is considered to provide that of the shape it refines, so that it meets
   `AP-6` without repeating them. Affects `AP-7` and `AP-9`.
+- Clarified that a variant of a refinement of a property shape, and a
+  refinement of a variant of it, count as a variant of it. Affects `AP-10`.
 
 ### Vocabulary (`datavoc/`)
 

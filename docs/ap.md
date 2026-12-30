@@ -344,7 +344,7 @@ ex:ps-publisher3 a sh:PropertyShape ;
   inspec:variant ex:ps-publisher .
 ```
 
-A node shape may also be a variant of several node shapes. For each of them it then has every property shape, or a refinement or variant of it, and at least one of these must be a variant ([Rule AP-10](rules.md#ap10)).
+A node shape may also be a variant of several node shapes. For each of them it then has every property shape, or a refinement or variant of it, and at least one of these must be a variant ([Rule AP-10](rules.md#ap10)). A variant of a refinement of a property shape, and a refinement of a variant of it, both count as a variant of it.
 
 ## Providing order of property shapes
 
