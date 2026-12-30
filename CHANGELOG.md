@@ -40,6 +40,11 @@ The formal specification is published at <http://w3id.org/inspec/specification>.
   than those of the property shape it refines, such as a blank node that only
   renames or reorders it, is also covered by that property shape or a
   refinement or variant of it. Affects `AP-9` and `AP-10`.
+- A shape that refines another and states no label, definition or usage note
+  is considered to provide that of the shape it refines, so that it meets
+  `AP-6` without repeating them. Affects `AP-7` and `AP-9`.
+- Clarified that a variant of a refinement of a property shape, and a
+  refinement of a variant of it, count as a variant of it. Affects `AP-10`.
 
 ### Vocabulary (`datavoc/`)
 
@@ -78,6 +83,14 @@ The formal specification is published at <http://w3id.org/inspec/specification>.
   documentation to `ex:ns-report` and `ex:ns-report2`, as they clashed with the
   book examples, and made `ex:ns-report2` declare that it refines
   `ex:ns-report`.
+- Updated how constraints are compared for a refinement in the application
+  profile documentation: `sh:hasValue` may add values, `sh:languageIn` and
+  `sh:uniqueLang` are covered, and a severity other than those SHACL defines
+  can only be verified when equal.
+- Described in the application profile documentation that a qualifying
+  parameter the refined shape states without its main parameter, such as
+  `sh:flags` without `sh:pattern`, is not copied when refinements are
+  resolved.
 
 ## [1.1.1] - 2026-09-22
 

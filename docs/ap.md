@@ -144,6 +144,8 @@ Note that at a minimum we have to repeat the `sh:path` property, which must be t
 
 The refining property shape gets every characteristic of the refined property shape that it does not state itself ([Rule ENRICH-6](rules.md#enrich6)). In the example above, `ex:ps-publisher2` gets `sh:name`, `sh:nodeKind` and `sh:minCount` from `ex:ps-publisher`, while its own `sh:class foaf:Organization` takes the place of `sh:class foaf:Agent`. If the refined property shape itself refines another property shape, that refinement is resolved first. A shape cannot refine itself, directly or through other shapes.
 
+As `ex:ps-publisher2` gets its `sh:name` from `ex:ps-publisher`, it provides a label, as [Rule AP-6](rules.md#ap6) requires, without stating one ([Rule AP-7](rules.md#ap7)). The same holds for a node shape that refines other node shapes ([Rule AP-9](rules.md#ap9)).
+
 A standard SHACL validator does not know about `inspec:refines`, so to it the refining property shape carries only what it states itself. To validate data as intended, the refinements have to be resolved first, by copying the refined property shape's characteristics onto the refining one ([Rule ENRICH-5](rules.md#enrich5)). The result is called *validating SHACL*, see [Resolving refinements](#resolving_refinements).
 
 ### A refinement must not loosen constraints
@@ -156,13 +158,15 @@ A refining property shape *B* may tighten the constraints of the refined propert
 | `sh:maxCount`, `sh:maxLength`, `sh:maxInclusive`, `sh:maxExclusive` | ≤ *A*'s |
 | `sh:in` | a subset of *A*'s list |
 | `sh:nodeKind` | within *A*'s (e.g. `sh:IRI` ⊆ `sh:BlankNodeOrIRI`) |
-| `sh:hasValue` | equal to *A*'s |
+| `sh:hasValue` | a superset of *A*'s values |
 | `sh:datatype` / an `sh:or` of datatypes | a set of datatypes ⊆ *A*'s set |
 | `sh:class` / an `sh:or` of classes | each class equal to, or a subclass of, one of *A*'s classes |
+| `sh:languageIn` | each language equal to, or more specific than, one of *A*'s languages (e.g. `en-GB` is within `en`) |
+| `sh:uniqueLang` | not `false` where *A*'s is `true` |
 | `sh:severity` | at least as strict as *A*'s (no severity means `sh:Violation`) |
 | `sh:pattern` (with any `sh:flags`), `sh:and`, any other `sh:or`, `sh:xone`, `sh:not`, `sh:node`, `sh:sparql` | see below |
 
-For the parameters in the last row a narrower value is allowed, e.g. a stricter `sh:pattern`, but a general implementation can only be expected to verify that an equal value does not loosen the constraint; for other values it cannot conclude either way.
+For the parameters in the last row a narrower value is allowed, e.g. a stricter `sh:pattern`, but a general implementation can only be expected to verify that an equal value does not loosen the constraint; for other values it cannot conclude either way. The same holds for an `sh:severity` other than the three that SHACL defines: only for an equal value can it verify that the refinement is not looser.
 
 A single `sh:datatype` *D* counts as the set {*D*}, and an `sh:or` where every member is exactly one `sh:datatype`, as described for property shapes above, as the set of those datatypes. So `sh:datatype xsd:date` on *B* is within `sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] )` on *A*. Classes are treated the same way.
 
@@ -198,7 +202,7 @@ Whether a shape states a characteristic itself is decided per characteristic, no
 | any other `sh:or` | an `sh:or` that is not one of datatypes or classes |
 | any other parameter | that parameter |
 
-A qualifying parameter that the refining shape states without its main parameter keeps its own value, but keeps nothing out: a shape stating only `sh:flags` still gets the refined shape's `sh:pattern`, without its `sh:flags`.
+A qualifying parameter that the refining shape states without its main parameter keeps its own value, but keeps nothing out: a shape stating only `sh:flags` still gets the refined shape's `sh:pattern`, without its `sh:flags`. A qualifying parameter that the refined shape states without its main parameter is not copied, as it has no effect on its own: a shape refining one that states only `sh:flags` gets no `sh:flags` from it.
 
 Logical constraints are handled the same way: a refining shape's own `sh:not` takes the place of the refined shape's `sh:not`, and must not loosen it ([Rule AP-7](rules.md#ap7)), while the refined shape's `sh:not` is copied next to an own `sh:xone`.
 
@@ -342,7 +346,7 @@ ex:ps-publisher3 a sh:PropertyShape ;
   inspec:variant ex:ps-publisher .
 ```
 
-A node shape may also be a variant of several node shapes. For each of them it then has every property shape, or a refinement or variant of it, and at least one of these must be a variant ([Rule AP-10](rules.md#ap10)).
+A node shape may also be a variant of several node shapes. For each of them it then has every property shape, or a refinement or variant of it, and at least one of these must be a variant ([Rule AP-10](rules.md#ap10)). A variant of a refinement of a property shape, and a refinement of a variant of it, both count as a variant of it.
 
 ## Providing order of property shapes
 
